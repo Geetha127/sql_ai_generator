@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI SQL Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI SQL Query Generator</h1>
+
+    <form action="/generate" method="post">
+        <input type="text" name="question" placeholder="Enter your question..." required>
+        <button type="submit">Generate SQL</button>
+    </form>
+
+    {% if sql_query %}
+    <div class="result">
+        <h3>Your Question:</h3>
+        <p>{{ question }}</p>
+
+        <h3>Generated SQL:</h3>
+        <pre>{{ sql_query }}</pre>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
